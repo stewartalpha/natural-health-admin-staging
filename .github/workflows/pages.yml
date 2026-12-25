@@ -24,10 +24,10 @@ jobs:
           mkdir -p _site
           unzip -q /tmp/pages.zip -d _site
           cat hotfix-archive/part-* > /tmp/hotfix.zip
-          echo '78d7a1b8e435d286bcba6b8ce1951a4fbe1d0d3afb6bff77f21565ee09e703a8  /tmp/hotfix.zip' | sha256sum -c -
+          echo 'f39fb4f09255c3385bf2a447eee09091c2b0fc5b51878932c7334db8e9ba4f27  /tmp/hotfix.zip' | sha256sum -c -
           unzip -oq /tmp/hotfix.zip -d _site
           (cd _site && sha256sum -c ../hotfix-archive/site.sha256)
-          grep -Fq '"version":"1.9.4"' _site/version.json
+          grep -Fq '"version":"1.9.5"' _site/version.json
           test -f _site/index.html
           test -f _site/main.dart.js
           test -f _site/.nojekyll
