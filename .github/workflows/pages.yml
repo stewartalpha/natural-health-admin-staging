@@ -23,6 +23,11 @@ jobs:
           echo '0e2e0eb4a16bb7555b8a2ef4cc83545a8726420402a129492b573ece71999fe6  /tmp/pages.zip' | sha256sum -c -
           mkdir -p _site
           unzip -q /tmp/pages.zip -d _site
+          cat hotfix-archive/part-* > /tmp/hotfix.zip
+          echo '1d37f149d2dd783bfcb769c248499c83ef2b0537738d8af37249ccbbc3e47777  /tmp/hotfix.zip' | sha256sum -c -
+          unzip -oq /tmp/hotfix.zip -d _site
+          (cd _site && sha256sum -c ../hotfix-archive/site.sha256)
+          grep -Fq '"version":"1.9.1"' _site/version.json
           test -f _site/index.html
           test -f _site/main.dart.js
           test -f _site/.nojekyll
