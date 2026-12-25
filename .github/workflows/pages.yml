@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           cat site-archive/part-* > /tmp/pages.zip
-          echo 'aae6e66ce2881ab63dd5f90211db5685036a4b4ae7d465f6a60d284a92f83da2  /tmp/pages.zip' | sha256sum -c -
+          echo '0e2e0eb4a16bb7555b8a2ef4cc83545a8726420402a129492b573ece71999fe6  /tmp/pages.zip' | sha256sum -c -
           mkdir -p _site
           unzip -q /tmp/pages.zip -d _site
           test -f _site/index.html
