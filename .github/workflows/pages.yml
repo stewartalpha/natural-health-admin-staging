@@ -26,8 +26,11 @@ jobs:
           cat hotfix-archive/part-* > /tmp/hotfix.zip
           echo 'f39fb4f09255c3385bf2a447eee09091c2b0fc5b51878932c7334db8e9ba4f27  /tmp/hotfix.zip' | sha256sum -c -
           unzip -oq /tmp/hotfix.zip -d _site
+          cp release-metadata/version.json _site/version.json
+          cp release-metadata/.last_build_id _site/.last_build_id
           (cd _site && sha256sum -c ../hotfix-archive/site.sha256)
-          grep -Fq '"version":"1.9.5"' _site/version.json
+          grep -Fq '"version":"1.9.7"' _site/version.json
+          grep -Fq '"build_number":"16"' _site/version.json
           test -f _site/index.html
           test -f _site/main.dart.js
           test -f _site/.nojekyll
