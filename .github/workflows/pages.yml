@@ -24,15 +24,15 @@ jobs:
           mkdir -p _site
           unzip -q /tmp/pages.zip -d _site
           cat hotfix-archive/part-* > /tmp/hotfix.zip
-          echo '1e67c29b2e3863c39c61fa42a4707c247f0778597cafda8199beb147857812bc  /tmp/hotfix.zip' | sha256sum -c -
+          echo '78d7a1b8e435d286bcba6b8ce1951a4fbe1d0d3afb6bff77f21565ee09e703a8  /tmp/hotfix.zip' | sha256sum -c -
           unzip -oq /tmp/hotfix.zip -d _site
           (cd _site && sha256sum -c ../hotfix-archive/site.sha256)
-          grep -Fq '"version":"1.9.2"' _site/version.json
+          grep -Fq '"version":"1.9.4"' _site/version.json
           test -f _site/index.html
           test -f _site/main.dart.js
           test -f _site/.nojekyll
           grep -Fq '<base href="/natural-health-admin-staging/">' _site/index.html
-          test "$(find _site -type f | wc -l)" -eq 252
+          test "$(find _site -type f | wc -l)" -eq 253
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
