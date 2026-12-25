@@ -1,0 +1,43 @@
+name: Deploy staging admin to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Validate and unpack compiled staging site
+        run: |
+          set -euo pipefail
+          cat site-archive/part-* > /tmp/pages.zip
+          echo 'aae6e66ce2881ab63dd5f90211db5685036a4b4ae7d465f6a60d284a92f83da2  /tmp/pages.zip' | sha256sum -c -
+          mkdir -p _site
+          unzip -q /tmp/pages.zip -d _site
+          test -f _site/index.html
+          test -f _site/main.dart.js
+          test -f _site/.nojekyll
+          grep -Fq '<base href="/natural-health-admin-staging/">' _site/index.html
+          test "$(find _site -type f | wc -l)" -eq 252
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
